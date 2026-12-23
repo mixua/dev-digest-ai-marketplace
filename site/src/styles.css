@@ -87,6 +87,5 @@ code, pre { font-family: var(--font-mono); }
 .md th, .md td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; word-break: normal; overflow-wrap: normal; min-width: 7ch; vertical-align: top; }
 .md pre:focus-visible, .md table:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .page p a:not(.btn), .page dd a, .crumbs a, .feed a, .graph-list a, .composition a, .steps a, .md a, .empty-state a, .home-links a { text-decoration: underline; }
-.md-inline code { font-size: 12.5px; }
 .md img { max-width: 100%; height: auto; }
 .md blockquote { margin: 0 0 1em; padding-left: 14px; border-left: 3px solid var(--border-strong); color: var(--text-dim); }
