@@ -12,14 +12,13 @@ const FEED_COUNT = 5;
 const firstLine = (md: string | null) =>
   md?.split('\n').map((l) => l.replace(/^[\s#>*-]+/, '').trim()).find(Boolean) ?? null;
 
-export function Home({ catalog }: { catalog: Catalog }) {
+export function Home({ catalog }: { catalog?: Catalog }) {
   const [q, setQ] = useState('');
-  const { stats, index, releases } = catalog;
-  const tiles = [
-    { key: 'home.stat.plugins', value: stats.plugins },
-    { key: 'home.stat.skills', value: stats.skills },
-    { key: 'home.stat.agents', value: stats.agents },
-    { key: 'home.stat.releases', value: stats.releases },
+  const tiles = catalog && [
+    { key: 'home.stat.plugins', value: catalog.stats.plugins },
+    { key: 'home.stat.skills', value: catalog.stats.skills },
+    { key: 'home.stat.agents', value: catalog.stats.agents },
+    { key: 'home.stat.releases', value: catalog.stats.releases },
   ] as const;
 
   function onSubmit(e: FormEvent) {
@@ -42,6 +41,17 @@ export function Home({ catalog }: { catalog: Catalog }) {
         </form>
       </section>
 
+      {catalog && tiles ? <HomeBody catalog={catalog} tiles={tiles} /> : <p className="muted" role="status">{t('site.loading')}</p>}
+    </main>
+  );
+}
+
+type Tile = { key: 'home.stat.plugins' | 'home.stat.skills' | 'home.stat.agents' | 'home.stat.releases'; value: number };
+
+function HomeBody({ catalog, tiles }: { catalog: Catalog; tiles: readonly Tile[] }) {
+  const { index, releases } = catalog;
+  return (
+    <>
       <ul className="tiles" aria-label={t('home.stats')}>
         {tiles.map((tile) => (
           <li key={tile.key} className="card-box tile">
@@ -78,6 +88,6 @@ export function Home({ catalog }: { catalog: Catalog }) {
         <a href="#/getting-started">{t('home.gettingStarted')}</a>
         <a href="#/search?q=">{t('home.browseAll')}</a>
       </nav>
-    </main>
+    </>
   );
 }
