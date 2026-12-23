@@ -5,6 +5,7 @@
 - `.claude-plugin/marketplace.json`: the catalog
 - `plugins/<name>/`: one directory per plugin
 - `scripts/`: checker (`check-marketplace.mjs`), its tests, `release.sh`
+- `site/`: catalog web app (Vite + React), deployed to GitHub Pages
 - `docs/`: guidelines, security, releases
 - `.github/`: CI and PR template
 
@@ -24,7 +25,15 @@ claude plugin validate plugins/<name> --strict
 node --test 'scripts/*.test.mjs'
 node scripts/check-marketplace.mjs
 BASE_REF=origin/main node scripts/check-marketplace.mjs
+node scripts/build-index.mjs
+(cd site && npm ci && npm test && npm run build)
 ```
+
+Generated `site/public/{index,releases,stats}.json`, `site/public/bodies/` and `site/dist/` are gitignored and never committed.
+
+Pages deploys on every push to `main`. It is already enabled for this repo; forks need a one-time Settings -> Pages -> Source: GitHub Actions.
+
+Workflow conventions: third-party actions are pinned to major tags (as the official plugin marketplace does), workflows get least-privilege `permissions` per job, and Pages deploys only from `main`.
 
 ## Load locally without installing
 

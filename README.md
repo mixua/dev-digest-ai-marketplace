@@ -20,12 +20,23 @@ Then run `/reload-plugins` in your session.
 | [architecture-review](plugins/architecture-review) | Read-only architecture reviewer that audits code against the architecture rules documented in the repository itself. | engineering-standards |
 | [sdd-engineering](plugins/sdd-engineering) | Spec-driven development chain: spec-creator, implementation-planner, implementer, plan-verifier, run-plan, workflow-retro and engineering-insights. | engineering-standards, research-tools, architecture-review |
 
+## Catalog
+
+Browse the catalog at <https://mixua.github.io/dev-digest-ai-marketplace/>. It is deployed from `main` by the `pages` workflow (Pages source is already set to GitHub Actions; forks must enable it once in Settings -> Pages).
+
+Local dev:
+
+```bash
+cd site && npm ci && npm run dev   # http://localhost:5173/dev-digest-ai-marketplace/
+```
+
 ## Repository layout
 
 ```
 .claude-plugin/marketplace.json   catalog
 plugins/<name>/                   one directory per plugin
-scripts/                          checker, tests, release script
+scripts/                          checker, index builder, tests, release script
+site/                             catalog web app (Vite + React)
 docs/                             guidelines, security, releases
 ```
 
