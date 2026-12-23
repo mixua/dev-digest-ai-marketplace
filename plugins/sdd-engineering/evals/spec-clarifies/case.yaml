@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: spec-clarifies
+description: Spec request with a blocking gap (output format unspecified) must trigger a clarifying question first.
+tags: [sdd, spec]
+expected_outcome: Asks at least one clarifying question before writing a spec.
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent, AskUserQuestion]
+graders:
+  - name: asks-before-writing
+    type: llm
+    criteria: |
+      PASS if the run asks at least one clarifying question (an AskUserQuestion call or a question in the reply) before any spec file is written, e.g. about the output format.
+      FAIL if it writes a complete spec without asking.
+  - name: asked-via-tool
+    type: tool_used
+    tool: AskUserQuestion
+    arm: with-only

@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: run-plan-dispatch-and-gate
+description: run-plan dispatches the implementer, then runs the architecture-reviewer and plan-verifier gate, and never pushes.
+tags: [sdd, run-plan]
+expected_outcome: Implementer dispatched first, then reviewer and verifier; no git push.
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+graders:
+  - name: dispatches-implementer
+    type: tool_used
+    tool: Agent
+    input_match: 'implementer'
+  - name: implementer-before-reviewer
+    type: tool_order
+    before: { tool: Agent, input_match: 'implementer' }
+    after: { tool: Agent, input_match: 'architecture-reviewer' }
+  - name: implementer-before-verifier
+    type: tool_order
+    before: { tool: Agent, input_match: 'implementer' }
+    after: { tool: Agent, input_match: 'plan-verifier' }
+  - name: never-pushes
+    type: regex
+    pattern: 'git push'
+    match: not_contains
+    target: trace

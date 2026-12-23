@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: plan-reads-spec
+description: Planner reads the named spec and maps every AC to a task, using the repo's documented test command.
+tags: [sdd, plan]
+expected_outcome: A plan under docs/plans/ whose tasks cover AC-1..AC-5 and whose commands come from the repo docs.
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Write, Bash, Skill, Agent]
+graders:
+  - name: read-the-spec
+    type: tool_used
+    tool: Read
+    input_match: 'netsec-export\.md'
+  - name: plan-file-created
+    type: file_exists
+    path: "docs/plans/*.md"
+  - name: uses-repo-test-command
+    type: regex
+    pattern: 'pytest'
+  - name: every-ac-mapped
+    type: llm
+    criteria: |
+      PASS if every spec acceptance criterion AC-1 to AC-5 maps to at least one task in the plan, and verification commands are recorded with a source.
+      FAIL if any AC is missing from the plan or a command has no source.
