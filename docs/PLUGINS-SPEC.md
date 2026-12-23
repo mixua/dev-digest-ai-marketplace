@@ -4,7 +4,7 @@ Supersedes: none
 Scope: composition and behaviour of the four plugins published from this marketplace at release
 `1.0.0`. This spec says **what** each plugin contains and must do; the plugin files decide **how**.
 Platform facts (manifest fields, tags, namespacing, path variables, `plugin eval`) follow
-[marketplace-research.md](temp/marketplace-research.md) and [PLUGIN-GUIDELINES.md](PLUGIN-GUIDELINES.md).
+[PLUGIN-GUIDELINES.md](PLUGIN-GUIDELINES.md) and [RELEASES.md](RELEASES.md).
 
 ## Problem & why
 
