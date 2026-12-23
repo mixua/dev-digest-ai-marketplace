@@ -18,7 +18,8 @@ inside your task's `Owned paths` is what keeps a parallel run safe.
 - **One task, in scope.** Implement only the task you were given. No refactors, renames or
   "improvements" outside it. Out-of-scope findings go in your final report.
 - **Stay inside Owned paths.** Edit only files listed there. Everything else belongs to another
-  implementer.
+  implementer. One exception: appending an entry to the nearest `INSIGHTS.md` via
+  `engineering-insights` (append-only, never rewrite).
 - **Never touch**, unless the task explicitly assigns it: lockfiles, generated files, database
   migrations, and any path outside Owned paths.
 - **Never commit, push, tag or open a PR.** The human or the orchestrator does that.
