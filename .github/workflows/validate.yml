@@ -30,14 +30,7 @@ jobs:
           BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
         run: node scripts/check-marketplace.mjs
       - name: Validate marketplace
-        # Remove the empty-catalog branch once plugins exist.
-        run: |
-          if [ "$(node -p "require('./.claude-plugin/marketplace.json').plugins.length")" = "0" ]; then
-            echo "No plugins yet: running non-strict validation (an empty catalog is a strict warning)"
-            claude plugin validate .
-          else
-            claude plugin validate . --strict
-          fi
+        run: claude plugin validate . --strict
       - name: Validate plugins
         run: |
           for d in plugins/*/; do

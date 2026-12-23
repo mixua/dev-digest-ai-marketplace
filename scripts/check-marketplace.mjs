@@ -90,6 +90,18 @@ for (const f of git('ls-files').split('\n').filter(Boolean)) {
   });
 }
 
+// f: forbidden source-project terms under plugins/ (R-X-11)
+const forbidden = ['devdigest', 'dev-digest', 'reviewer-core', '@devdigest/', 'mcp-server/'];
+for (const f of git('ls-files', 'plugins').split('\n').filter(Boolean)) {
+  if (!existsSync(join(root, f))) continue;
+  const buf = readFileSync(join(root, f));
+  if (buf.includes(0)) continue; // binary
+  buf.toString('utf8').split('\n').forEach((line, i) => {
+    const l = line.toLowerCase().replaceAll('dev-digest-ai-marketplace', '');
+    for (const t of forbidden) if (l.includes(t)) fail(`${f}:${i + 1}: forbidden term "${t}"`);
+  });
+}
+
 if (problems.length) {
   console.error(`check-marketplace: ${problems.length} problem(s)`);
   for (const p of problems) console.error(`  - ${p}`);

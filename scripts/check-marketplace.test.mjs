@@ -97,3 +97,35 @@ test('version bump: missing fails, present passes', () => {
   commit(root);
   assert.strictEqual(run(root, { BASE_REF: 'base' }).status, 0);
 });
+
+test('forbidden term in plugin file fails', () => {
+  const root = fixture({ entries: [entry('a')], plugins: { a: {} } });
+  put(root, 'plugins/a/README.md', 'uses DevDigest paths');
+  commit(root);
+  const r = run(root);
+  assert.strictEqual(r.status, 1);
+  assert.match(r.stderr, /plugins\/a\/README\.md:1: forbidden term "devdigest"/);
+});
+
+for (const [term, text] of [
+  ['reviewer' + '-core', 'see reviewer' + '-core engine'],
+  ['@dev' + 'digest/', 'import @dev' + 'digest/shared'],
+  ['mcp-' + 'server/', 'in mcp-' + 'server/src'],
+  ['dev-' + 'digest', 'clone dev-' + 'digest first'],
+]) {
+  test(`forbidden term ${term} fails`, () => {
+    const root = fixture({ entries: [entry('a')], plugins: { a: {} } });
+    put(root, 'plugins/a/README.md', text);
+    commit(root);
+    const r = run(root);
+    assert.strictEqual(r.status, 1);
+    assert.ok(r.stderr.includes(`forbidden term "${term}"`));
+  });
+}
+
+test('marketplace name alone passes', () => {
+  const root = fixture({ entries: [entry('a')], plugins: { a: {} } });
+  put(root, 'plugins/a/README.md', 'install a@dev-digest-ai-marketplace');
+  commit(root);
+  assert.strictEqual(run(root).status, 0);
+});

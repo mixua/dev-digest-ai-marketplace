@@ -13,10 +13,12 @@ Then run `/reload-plugins` in your session.
 
 ## Plugins
 
-| Plugin | Description |
-|---|---|
-
-No plugins published yet.
+| Plugin | Description | Depends on |
+|---|---|---|
+| [engineering-standards](plugins/engineering-standards) | Eleven stack and concern skills for TypeScript backends, React frontends, PostgreSQL, security and diagrams, loaded on demand by other agents or by hand. | none |
+| [research-tools](plugins/research-tools) | Read-only research agent: finds facts in the current repository or on the public web and reports them with citations. | none |
+| [architecture-review](plugins/architecture-review) | Read-only architecture reviewer that audits code against the architecture rules documented in the repository itself. | engineering-standards |
+| [sdd-engineering](plugins/sdd-engineering) | Spec-driven development chain: spec-creator, implementation-planner, implementer, plan-verifier, run-plan, workflow-retro and engineering-insights. | engineering-standards, research-tools, architecture-review |
 
 ## Repository layout
 

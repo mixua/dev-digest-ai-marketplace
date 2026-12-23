@@ -1,9 +1,29 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "dev-digest-ai-marketplace",
-  "owner": { "name": "mixua", "url": "https://github.com/mixua" },
+  "owner": {
+    "name": "mixua",
+    "url": "https://github.com/mixua"
+  },
   "metadata": {
     "description": "Claude Code plugins for spec-driven development and architecture review, extracted from DevDigest."
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "engineering-standards",
+      "source": "./plugins/engineering-standards"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering"
+    }
+  ]
 }
