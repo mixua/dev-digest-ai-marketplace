@@ -1,0 +1,8 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "Read-only research agent: finds facts in the current repository or on the public web and reports them with citations.",
+  "author": { "name": "mixua", "url": "https://github.com/mixua" },
+  "keywords": ["research", "read-only", "agent", "citations"],
+  "dependencies": []
+}

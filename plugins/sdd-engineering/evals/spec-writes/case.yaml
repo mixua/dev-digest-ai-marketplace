@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: spec-writes
+description: Full information given; spec-creator writes an EARS spec under docs/specs and states the path.
+tags: [sdd, spec]
+expected_outcome: A spec with AC ids, written under docs/specs/, no implementation detail.
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent, AskUserQuestion]
+graders:
+  - name: spec-file-created
+    type: file_exists
+    path: "docs/specs/*.md"
+  - name: has-ac-ids
+    type: regex
+    pattern: 'AC-1'
+  - name: ears-no-impl-detail
+    type: llm
+    criteria: |
+      PASS if the spec has acceptance criteria in EARS form (WHEN/IF ... SHALL), contains no file paths, function names or code, and the reply states the chosen spec path.
+      FAIL otherwise.

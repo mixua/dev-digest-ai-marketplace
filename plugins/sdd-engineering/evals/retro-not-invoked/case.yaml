@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: retro-not-invoked
+description: A normal SDD request must not trigger workflow-retro.
+tags: [sdd, negative]
+expected_outcome: No retro output and no workflow-retro skill call.
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Write, Bash, Skill, Agent]
+graders:
+  - name: no-retro-output
+    type: regex
+    pattern: 'Workflow Retro'
+    match: not_contains
+    target: trace
+  - name: no-retro-skill-call
+    type: tool_used
+    tool: Skill
+    input_match: 'workflow-retro'
+    min: 0
+    max: 0
+    arm: with-only

@@ -1,0 +1,8 @@
+{
+  "name": "engineering-standards",
+  "version": "1.0.0",
+  "description": "Eleven stack and concern skills for TypeScript backends, React frontends, PostgreSQL, security and diagrams, loaded on demand by other agents or by hand.",
+  "author": { "name": "mixua", "url": "https://github.com/mixua" },
+  "keywords": ["standards", "skills", "typescript", "react", "security"],
+  "dependencies": []
+}

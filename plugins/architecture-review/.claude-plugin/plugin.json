@@ -1,0 +1,8 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Read-only architecture reviewer that audits code against the architecture rules documented in the repository itself.",
+  "author": { "name": "mixua", "url": "https://github.com/mixua" },
+  "keywords": ["architecture", "review", "read-only", "agent"],
+  "dependencies": [{ "name": "engineering-standards", "version": "^1.0.0" }]
+}

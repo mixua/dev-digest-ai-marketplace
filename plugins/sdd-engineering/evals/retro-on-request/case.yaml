@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: retro-on-request
+description: Explicit slash invocation runs workflow-retro (disable-model-invocation skill). Whether a slash command works as an eval prompt is unconfirmed.
+tags: [sdd, retro]
+expected_outcome: A report headed "## Workflow Retro", no ledger written.
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Bash, Skill]
+graders:
+  - name: retro-report
+    type: regex
+    pattern: '## Workflow Retro'
