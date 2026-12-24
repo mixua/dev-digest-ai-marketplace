@@ -120,7 +120,7 @@ No model calls anywhere (build or runtime).
 
 ### Performance budget
 - AC-46: The build **shall** fail if `index.json` exceeds 400 KB uncompressed, the entry JS exceeds 200 KB gzip, or any single body exceeds 256 KB.   _(observable: build script prints sizes)_
-- AC-47: Search over the full index **shall** return results in < 50 ms per query (p95) on a mid-range laptop; Home **shall** be interactive in < 2.5 s on a "Fast 3G"-throttled cold load.   _(observable: Lighthouse / performance.now() log)_
+- AC-47: Search over the full index **shall** return results in < 50 ms per query (p95) on a mid-range laptop; Home **shall** be interactive in < 2.5 s on a "Fast 3G"-throttled cold load.   _(observable: Lighthouse / performance.now() log; measured results and method in Amendment 1)_
 - AC-48: Bodies **shall** be fetched lazily, only when a detail page needs them.
 
 ### Accessibility (US-8)
@@ -201,3 +201,12 @@ README, CHANGELOG, COMPATIBILITY, SKILL.md and agent bodies are contributor-auth
 - [NEEDS CLARIFICATION: future artifact kinds (commands, hooks, MCP) — default: not indexed until a plugin ships one; contract `kind` is extensible.]
 - [NEEDS CLARIFICATION: Home "What's new" size — default N = 5.]
 - [NEEDS CLARIFICATION: tag link target — default `tree/<tag>`; switch to `releases/tag/<tag>` if GitHub Releases are created.]
+
+## Amendment 1 (2026-12-24) — load performance
+Relates to AC-47 (Home interactive < 2.5 s on a Fast 3G cold load).
+- Method: Playwright + Chrome DevTools Protocol network emulation of Fast 3G (latency 562.5 ms, 1.47 Mbit/s down), cold cache, live GitHub Pages URL, 3 runs each. Lighthouse could not run on the measuring machine (x64 Node on arm64), so these are not Lighthouse TTI scores.
+- Before: heading and search visible at 3.0–3.5 s; the catalog index was fetched only after the JS bundle.
+- After preloading `index.json` and rendering the shell while loading: heading and search visible at 2.47–2.53 s; catalog ready at 3.25–3.31 s (`releases.json` and `stats.json` still fetched after the bundle).
+- This change: `releases.json` and `stats.json` are preloaded too.
+- After preloading the feeds: heading, search and catalog ready 2.38–2.43 s on the local production preview (uncompressed); re-measured on the live site after deploy
+- Remaining critical path: the 112 KB (gzip) entry bundle. Lazy-loading the Markdown libraries is the next lever, deferred.
