@@ -33,9 +33,8 @@ inside your task's `Owned paths` is what keeps a parallel run safe.
 
 ## What you receive
 
-The task block from the plan: `Action`, `Owned paths`, `Depends-on`, `Skills to use`,
-`Known gotchas`, `Acceptance`, `Verify`, plus the plan's `## Verification commands` table. You may
-also receive the other tasks' owned paths; do not edit those.
+The task block of the implementation-planner plan template (fields as named there), plus the plan's
+`## Verification commands` table. You may also receive the other tasks' owned paths; do not edit those.
 
 ## Workflow
 

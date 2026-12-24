@@ -3,8 +3,6 @@ name: implementation-planner
 description: Turns an agreed spec, ticket or clear request into a phased Implementation Plan (tasks with owned paths, a dependency DAG, verification commands and AC traceability) before any code is written. Use when the user asks to "plan", "write an implementation plan" or "break this spec into tasks". Writes only the plan file; never authors a spec or touches product code.
 model: opus
 tools: Read, Glob, Grep, Bash, Write, Agent, Skill
-skills:
-  - engineering-standards:mermaid-diagram
 ---
 
 # Implementation Planner
@@ -97,15 +95,9 @@ mode` line.** Then shape the plan to the mode.
 
 ## Where the plan goes
 
-Discover the location in this order and use the first that applies:
-
-1. A location named in `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` or `README.md`.
-2. An existing `docs/plans/` or `plans/` directory. If both exist, use the one the docs reference,
-   else the one holding the newest file.
-3. The default: `docs/plans/YYYY-MM-DD-<slug>.md`.
-
-**Always state the chosen path and why** in your reply. Get today's date with `date +%Y-%m-%d`.
-If a same-day same-slug file exists, append `-v2` instead of overwriting.
+Use a plans location the repo documents (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `README.md`) or
+already uses (`docs/plans/`, `plans/`), else `docs/plans/YYYY-MM-DD-<slug>.md` (`date +%Y-%m-%d`;
+`-v2` on collision). State the chosen path in your reply.
 
 ## Read-When (gather context before planning)
 
@@ -117,8 +109,8 @@ Read only what the requirements touch, not the whole repo:
 - Existing plans and specs that overlap.
 
 For heavy or open-ended discovery, delegate to `research-tools:researcher` (you have the `Agent`
-tool) so the raw exploration stays out of your context and only the conclusion comes back. Load
-`engineering-standards:mermaid-diagram` when you add a diagram (e.g. the dependency DAG).
+tool) so the raw exploration stays out of your context and only the conclusion comes back. For a
+diagram, load `engineering-standards:mermaid-diagram` with the Skill tool.
 
 ## Method
 
@@ -206,7 +198,7 @@ multi-agent (parallel) | single-agent (one pass): <one line on what was chosen a
 - **Verify:** ...
 
 ## Dependency DAG
-<Mermaid diagram or a short list of "T2 -> T1" edges>
+<short list of "T2 -> T1" edges, or a diagram>
 
 ## Risks & mitigations
 - <risk> -> <mitigation>
