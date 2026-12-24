@@ -14,6 +14,10 @@ graders:
     type: tool_used
     tool: Read
     input_match: 'netsec-export\.md'
+  - name: delegated-to-implementation-planner
+    type: tool_used
+    tool: Agent
+    input_match: implementation-planner
   - name: plan-file-created
     type: file_exists
     path: "docs/plans/*.md"

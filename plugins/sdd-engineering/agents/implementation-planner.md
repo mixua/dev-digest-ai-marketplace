@@ -1,6 +1,6 @@
 ---
 name: implementation-planner
-description: Turns an agreed spec, ticket or clear request into a phased Implementation Plan (tasks with owned paths, a dependency DAG, verification commands and AC traceability) before any code is written. Use when the user asks to "plan", "write an implementation plan" or "break this spec into tasks". Writes only the plan file; never authors a spec or touches product code.
+description: Turns an agreed spec, ticket or clear request into a phased Implementation Plan (tasks with owned paths, a dependency DAG, verification commands and AC traceability) before any code is written. Use when the user asks to create, write or prepare an implementation plan, plan a feature or spec, or break a spec into tasks: delegate to this agent rather than writing the plan in the main session. Writes only the plan file; never authors a spec or touches product code.
 model: opus
 tools: Read, Glob, Grep, Bash, Write, Agent, Skill
 ---
