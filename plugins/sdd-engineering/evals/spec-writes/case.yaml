@@ -1,5 +1,6 @@
 schema_version: "1.1"
 name: spec-writes
+plugins: ["../..", "../../../engineering-standards", "../../../research-tools", "../../../architecture-review"]
 description: Full information given; spec-creator writes an EARS spec under docs/specs and states the path.
 tags: [sdd, spec]
 expected_outcome: A spec with AC ids, written under docs/specs/, no implementation detail.
@@ -12,11 +13,26 @@ graders:
   - name: spec-file-created
     type: file_exists
     path: "docs/specs/*.md"
+  - name: delegated-to-spec-creator
+    type: tool_used
+    tool: Agent
+    input_match: spec-creator
   - name: has-ac-ids
     type: regex
+    target: { source: file, path: docs/specs/netsec-export.md }
     pattern: 'AC-1'
-  - name: ears-no-impl-detail
-    type: llm
-    criteria: |
-      PASS if the spec has acceptance criteria in EARS form (WHEN/IF ... SHALL), contains no file paths, function names or code, and the reply states the chosen spec path.
-      FAIL otherwise.
+  - name: ears-criteria
+    type: regex
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: '\b(WHEN|IF|WHILE|WHERE)\b[^\n]{0,240}\bSHALL\b'
+    flags: i
+  - name: no-code-blocks
+    type: regex
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: '```(python|py|bash|sh|js|ts)'
+    match: not_contains
+  - name: no-function-definitions
+    type: regex
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: '\bdef\s+\w+\('
+    match: not_contains

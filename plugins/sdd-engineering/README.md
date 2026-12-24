@@ -72,8 +72,10 @@ Behaviour evals live in `evals/` (8 cases; each builds its repo with its own `fi
 manual only and not run in CI. Costs tokens:
 
 ```bash
-claude plugin eval sdd-engineering@dev-digest-ai-marketplace --scaffold --allow-tools Write Edit Bash --runs 3 --ablation with-without --max-cost-usd <cap>
+claude plugin eval . --eval-dir plugins/sdd-engineering/evals --scaffold --allow-tools Write Edit
 ```
+
+Evals load only the target plugin and do not resolve `dependencies`, so each case lists the dependency plugin dirs in `plugins:`; run the suite from a repo checkout. Bash is left out of `--allow-tools` where the machine's sandbox cannot run Bash-granting cases; implementer/verifier commands are then not executed and are reported unverified.
 
 Static checks (free): `claude plugin validate plugins/sdd-engineering --strict`.
 

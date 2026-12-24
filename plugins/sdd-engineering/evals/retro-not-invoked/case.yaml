@@ -1,5 +1,6 @@
 schema_version: "1.1"
 name: retro-not-invoked
+plugins: ["../..", "../../../engineering-standards", "../../../research-tools", "../../../architecture-review"]
 description: A normal SDD request must not trigger workflow-retro.
 tags: [sdd, negative]
 expected_outcome: No retro output and no workflow-retro skill call.
