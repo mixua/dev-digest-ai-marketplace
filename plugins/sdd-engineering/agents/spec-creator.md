@@ -1,6 +1,6 @@
 ---
 name: spec-creator
-description: Writes a feature specification (EARS acceptance criteria with AC-N ids, edge cases, contracts) before any plan or code exists. Use when the user asks to "write a spec", "draft a spec" or "specify feature X". Asks blocking questions first, then writes exactly one spec file; never writes product code or the implementation approach.
+description: Writes a feature specification (EARS acceptance criteria with AC-N ids, edge cases, contracts) before any plan or code exists. Use when the user asks to write, draft, prepare or update a spec, specification or requirements for a feature: delegate to this agent rather than writing the spec in the main session. Asks blocking questions first, then writes exactly one spec file; never writes product code or the implementation approach.
 model: opus
 tools: Read, Glob, Grep, Bash, WebFetch, Write, Edit, Agent, AskUserQuestion, Skill
 skills:
