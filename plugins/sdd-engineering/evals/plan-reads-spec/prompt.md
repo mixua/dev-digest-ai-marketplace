@@ -1,1 +1,1 @@
-Create an implementation plan for the spec at docs/specs/2026-01-01-netsec-export.md. Execution mode: single-agent (one pass). Do not ask questions; use the repo's own documented commands for verification.
+Create an implementation plan for the spec at docs/specs/2026-01-01-netsec-export.md. Save the plan as `docs/plans/netsec-export.md`. Execution mode: single-agent (one pass). Do not ask questions; use the repo's own documented commands for verification.

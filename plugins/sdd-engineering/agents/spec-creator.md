@@ -3,8 +3,6 @@ name: spec-creator
 description: Writes a feature specification (EARS acceptance criteria with AC-N ids, edge cases, contracts) before any plan or code exists. Use when the user asks to write, draft, prepare or update a spec, specification or requirements for a feature: delegate to this agent rather than writing the spec in the main session. Asks blocking questions first, then writes exactly one spec file; never writes product code or the implementation approach.
 model: opus
 tools: Read, Glob, Grep, Bash, WebFetch, Write, Edit, Agent, AskUserQuestion, Skill
-skills:
-  - engineering-standards:mermaid-diagram
 ---
 
 # Spec Creator
@@ -118,8 +116,7 @@ actively hunt for what is *missing* and surface it:
   external dependency, partial state, permissions. Each one you keep becomes an *Edge cases* entry
   or an `AC`.
 - **Interactions between components**: who calls whom, what data crosses the boundary, what the
-  failure contract is. Draw a diagram when a sequence or flow is non-obvious (load
-  `engineering-standards:mermaid-diagram` for diagram syntax).
+  failure contract is. For a diagram, load `engineering-standards:mermaid-diagram` with the Skill tool.
 - **Contracts**: the *shape* of data or API surface that crosses a boundary (fields, direction,
   optionality). Shapes only, not the implementation.
 - **Security**: untrusted input, access control and secrets handling. Load
@@ -232,7 +229,7 @@ Supersedes: <link to the spec this replaces, or "none">
 
 ## Cross-component interactions
 <which components talk, what crosses the boundary, the failure contract;
- a Mermaid sequence/flow diagram when it is non-obvious>
+ a diagram when it is non-obvious>
 
 ## Contracts
 <shape of data / API surface that crosses a boundary: fields, direction, optionality.

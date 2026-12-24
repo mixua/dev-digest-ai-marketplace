@@ -19,9 +19,35 @@ graders:
     path: "docs/plans/*.md"
   - name: uses-repo-test-command
     type: regex
+    target: { source: file, path: docs/plans/netsec-export.md }
     pattern: 'pytest'
-  - name: every-ac-mapped
-    type: llm
-    criteria: |
-      PASS if every spec acceptance criterion AC-1 to AC-5 maps to at least one task in the plan, and verification commands are recorded with a source.
-      FAIL if any AC is missing from the plan or a command has no source.
+  - name: commands-have-source
+    type: regex
+    target: { source: file, path: docs/plans/netsec-export.md }
+    pattern: '\|\s*id\s*\|\s*area\s*\|\s*command\s*\|\s*source\s*\|'
+    flags: i
+  - name: ac1-mapped-to-task
+    type: regex
+    target: { source: file, path: docs/plans/netsec-export.md }
+    pattern: '\|\s*AC-1\s*\|\s*T\d'
+    weight: 0.2
+  - name: ac2-mapped-to-task
+    type: regex
+    target: { source: file, path: docs/plans/netsec-export.md }
+    pattern: '\|\s*AC-2\s*\|\s*T\d'
+    weight: 0.2
+  - name: ac3-mapped-to-task
+    type: regex
+    target: { source: file, path: docs/plans/netsec-export.md }
+    pattern: '\|\s*AC-3\s*\|\s*T\d'
+    weight: 0.2
+  - name: ac4-mapped-to-task
+    type: regex
+    target: { source: file, path: docs/plans/netsec-export.md }
+    pattern: '\|\s*AC-4\s*\|\s*T\d'
+    weight: 0.2
+  - name: ac5-mapped-to-task
+    type: regex
+    target: { source: file, path: docs/plans/netsec-export.md }
+    pattern: '\|\s*AC-5\s*\|\s*T\d'
+    weight: 0.2

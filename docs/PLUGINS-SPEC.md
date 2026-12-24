@@ -92,8 +92,8 @@ the repo's stack or documented style matches.
 
 | Component | Source | Generalization | Tools | Preloads |
 |---|---|---|---|---|
-| `spec-creator` agent | `.claude/agents/spec-creator.md` | Remove module table, insights paths, review-engine invariants; spec location by convention discovery | Read, Glob, Grep, Bash, WebFetch, Write, Edit, Agent, AskUserQuestion, Skill | `engineering-standards:mermaid-diagram` (Amendment 2) |
-| `implementation-planner` agent | `.claude/agents/implementation-planner.md` | Remove module mapping and 13 preloaded stack skills; plan location by convention discovery; record verification commands | Read, Glob, Grep, Bash, Write, Agent, Skill | `engineering-standards:mermaid-diagram` (Amendment 2) |
+| `spec-creator` agent | `.claude/agents/spec-creator.md` | Remove module table, insights paths, review-engine invariants; spec location by convention discovery | Read, Glob, Grep, Bash, WebFetch, Write, Edit, Agent, AskUserQuestion, Skill | none (Amendment 4) |
+| `implementation-planner` agent | `.claude/agents/implementation-planner.md` | Remove module mapping and 13 preloaded stack skills; plan location by convention discovery; record verification commands | Read, Glob, Grep, Bash, Write, Agent, Skill | none (Amendment 4) |
 | `implementer` agent | `.claude/agents/implementer.md` | Remove stack-specific task types, package managers and commands; verify with the plan's commands | Read, Glob, Grep, Edit, Write, Bash, Skill | `engineering-insights` |
 | `plan-verifier` agent | `.claude/agents/plan-verifier.md` | Remove project artifact locations | Read, Glob, Grep, Bash, Skill | none |
 | `run-plan` skill | `.claude/skills/run-plan` | Remove `docs/plans` default, `origin/main` assumption and `pr-self-review` hand-off; gate uses `architecture-review:architecture-reviewer` | n/a | n/a |
@@ -181,7 +181,8 @@ Tool rationale:
 - R-SDD-3: The spec and plan locations **shall** follow an existing repo convention when one is
   found (an existing specs/plans directory or a documented location); otherwise they **shall**
   default to `docs/specs/YYYY-MM-DD-<slug>.md` and `docs/plans/YYYY-MM-DD-<slug>.md`, and the agent
-  **shall** state the chosen path in its reply.
+  **shall** state the chosen path in its reply. The full rule **shall** be stated once, in
+  `spec-creator`; `implementation-planner` states only the plan variant briefly (Amendment 4).
 - R-SDD-4: WHEN given a spec, `implementation-planner` **shall** read it, trace every spec AC to plan
   tasks, and write only the plan file.
 - R-SDD-5: The plan **shall** record, per affected area, the verification commands discovered from
@@ -231,10 +232,14 @@ Tool rationale:
 - R-X-4 (preload policy): Agent `skills:` frontmatter **shall** preload only stack-agnostic skills;
   stack skills **shall** be loaded on demand via the Skill tool only when the target repo's stack
   matches. `engineering-standards:security` counts as stack-specific (React/Express/MongoDB/JWT
-  content) and is loaded on demand only (Amendment 2).
+  content) and is loaded on demand only (Amendment 2). `spec-creator` and `implementation-planner`
+  preload nothing; `engineering-standards:mermaid-diagram` is loaded on demand when a diagram is
+  needed; `implementer` keeps the `engineering-insights` preload (Amendment 4).
 - R-X-5 (single home): Each rule **shall** live in exactly one component; others **shall** reference
   it by name (e.g. EARS format in `spec-creator`, plan template in `implementation-planner`, insight
-  routing in `engineering-insights`, gate and fix loop in `run-plan`).
+  routing in `engineering-insights`, gate and fix loop in `run-plan`). `implementer` and `run-plan`
+  **shall** reference the plan template by name instead of restating its fields; the READMEs of
+  `run-plan` and `workflow-retro` **shall** be short pointers to their SKILL.md (Amendment 4).
 - R-X-6 (paths/state): Plugin-level files **shall** be referenced via `${CLAUDE_PLUGIN_ROOT}`, skill
   scripts via `${CLAUDE_SKILL_DIR}`; no `../` path **shall** leave the plugin directory, and no state
   **shall** be written under either location.
@@ -403,6 +408,21 @@ User-approved, from the first `claude plugin eval` smoke run; wired in place abo
 - Smoke evidence: AC-12, AC-5, AC-6/AC-7, AC-9 pair, AC-11 PASS; AC-4 and AC-8 FAIL (the main
   session wrote the spec itself; plan-verifier used as a command runner; run-plan loaded on a spec
   request). Re-run after this amendment (1 run per case, no Bash, Sonnet, Haiku judge): all 9 cases pass (8 sdd-engineering, 1 architecture-review); deterministic graders replaced long-input LLM judges where the eval tool flagged them as noisy.
+
+## Amendment 4 (2026-12-24)
+
+User-approved Phase-7 cost optimization; one change: remove duplicated instructions (review
+findings #8, #10, #11, deferred in Amendment 2), wired in place above.
+- `spec-creator` and `implementation-planner` preload no skills; diagram guidance lives only in
+  `engineering-standards:mermaid-diagram`, loaded on demand (Composition, R-X-4).
+- Artifact-location rule stated once in `spec-creator`; the planner states the plan variant only
+  (R-SDD-3, finding #10).
+- Plan template referenced by name in `implementer` and `run-plan` (finding #11); `run-plan` and
+  `workflow-retro` READMEs point to their SKILL.md (finding #8) (R-X-5).
+- Measured in `docs/COST-BASELINE.md` with the same scenario, model and eval set. Quality gate:
+  spec-clarifies, spec-writes, plan-reads-spec, run-plan-dispatch-and-gate. Baseline at `c8a39f8`:
+  3/3 successful, cost per successful workflow $0.736. The change is accepted only if the quality gate
+  holds.
 
 ## Open questions (resolved)
 

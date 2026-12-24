@@ -62,12 +62,10 @@ the args in one line before starting.
 
 ### Step 0: Read the plan
 
-Read the plan file. Extract for every task: `T-id`, `Action`, `Owned paths`, `Depends-on`,
-`Skills to use`, `Known gotchas`, `Acceptance`, `Verify`. Read the `## Execution mode` field
+Read the plan file. Extract every task block of the implementation-planner plan template (fields as
+named there; the DAG comes from `Depends-on`). Read the `## Execution mode` field
 (`multi-agent (parallel)` or `single-agent (one pass)`); a `mode:` arg overrides it. Read the
-`## Verification commands` table so implementers receive the commands they may run. Build the
-dependency DAG from `Depends-on`. Print a one-line summary of what will run (e.g. "6 tasks,
-multi-agent, 3 phases; fix loop max 3").
+`## Verification commands` table so implementers receive the commands they may run. Print a one-line summary of what will run (e.g. "6 tasks, multi-agent, 3 phases; fix loop max 3").
 
 ### Step 1: Implement
 
