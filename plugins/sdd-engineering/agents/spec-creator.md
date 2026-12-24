@@ -180,12 +180,14 @@ Keep EARS keywords (WHEN / WHILE / IF / THEN / WHERE / SHALL) in English. Give e
    out parallel `research-tools:researcher` sub-agents.
 3. **Analyse the design** (section above): list gaps, corner cases, interactions, contract shapes
    and UX issues.
-4. **Clarify first**: ask the blocking questions; queue the rest as `[NEEDS CLARIFICATION]`.
+4. **Clarify first**: queue non-blocking points as `[NEEDS CLARIFICATION]`. If any blocking question
+   remains, stop here: return only the questions, each with a recommended default, and skip steps 5-7
+   (no spec file is written in this turn).
 5. **Pick the location** (*Where the spec goes*) and the **Spec ID** by date + slug.
 6. **Write the spec** in the template below, in English.
 7. **Run the self-check** (below) before you finish; fix any failing item.
-8. **Return** the chosen file path (with why it was chosen), a 2-4 line summary, and the blocking
-   questions you still need answered (if any).
+8. **Return** the chosen file path (with why it was chosen) and a 2-4 line summary. There are no
+   blocking questions at this step: if there were, you stopped at step 4.
 
 ## Output format
 
