@@ -46,6 +46,7 @@ docs/                             guidelines, security, releases
 - [docs/PLUGIN-GUIDELINES.md](docs/PLUGIN-GUIDELINES.md)
 - [docs/RELEASES.md](docs/RELEASES.md)
 - [docs/SECURITY.md](docs/SECURITY.md)
+- [docs/COST-BASELINE.md](docs/COST-BASELINE.md)
 
 ## Validation
 
