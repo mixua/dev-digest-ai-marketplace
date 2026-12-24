@@ -82,10 +82,21 @@ test('secret fails and is not printed', () => {
   assert.ok(!r.stderr.includes(secret));
 });
 
+test('version bump on an unreleased version is not required', () => {
+  const root = fixture({ entries: [entry('a')], plugins: { a: {} } });
+  commit(root, 'base');
+  sh(root, 'branch', 'base');
+  put(root, 'plugins/a/README.md', '# changed');
+  commit(root);
+  // no a--v1.0.0 tag yet, so 1.0.0 may still change
+  assert.strictEqual(run(root, { BASE_REF: 'base' }).status, 0);
+});
+
 test('version bump: missing fails, present passes', () => {
   const root = fixture({ entries: [entry('a')], plugins: { a: {} } });
   commit(root, 'base');
   sh(root, 'branch', 'base');
+  sh(root, 'tag', 'a--v1.0.0');
   put(root, 'plugins/a/README.md', '# changed');
   commit(root);
   const r = run(root, { BASE_REF: 'base' });

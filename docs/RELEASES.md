@@ -10,6 +10,8 @@
 
 `<plugin>--v<version>`, created only by `claude plugin tag` through `scripts/release.sh`. Tags are immutable.
 
+A released version never changes: once `<plugin>--v<version>` exists, any change to that plugin needs a version bump and a CHANGELOG entry (CI enforces this). A version that has no tag yet may still change before its release.
+
 ## Release order
 
 Dependencies first: `engineering-standards`, `research-tools`, `architecture-review`, then `sdd-engineering`.

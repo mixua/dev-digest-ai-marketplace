@@ -50,7 +50,7 @@ See [docs/RELEASES.md](docs/RELEASES.md).
 ## PR checklist
 
 - [ ] validate --strict green
-- [ ] Version bumped + CHANGELOG for changed plugins
+- [ ] Version bumped + CHANGELOG for changed plugins whose current version is already released (tagged)
 - [ ] No secrets, absolute paths or personal memory
 - [ ] Cross-plugin references namespaced
 - [ ] English only
