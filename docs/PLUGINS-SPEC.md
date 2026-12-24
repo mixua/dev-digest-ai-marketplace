@@ -173,7 +173,9 @@ Tool rationale:
 ### sdd-engineering
 
 - R-SDD-1: WHEN asked to write a spec, `spec-creator` **shall** ask blocking clarifying questions
-  before writing, and **shall** record non-blocking gaps as open questions.
+  before writing, and **shall** record non-blocking gaps as open questions. Its description
+  **shall** state explicit triggers and that the main session delegates spec writing to it rather
+  than writing the spec itself (Amendment 3).
 - R-SDD-2: `spec-creator` **shall** write EARS acceptance criteria with IDs and **shall not** include
   implementation detail (file paths to create, function names, code).
 - R-SDD-3: The spec and plan locations **shall** follow an existing repo convention when one is
@@ -188,13 +190,17 @@ Tool rationale:
   none, THEN the plan **shall** mark verification as "unverified: no test command" and no agent
   **shall** invent a command.
 - R-SDD-7: WHEN asked to run a plan, `run-plan` **shall** dispatch `implementer` agents per the
-  plan's dependency order, with non-overlapping owned paths when running in parallel.
+  plan's dependency order, with non-overlapping owned paths when running in parallel. Its
+  description **shall** name only running/executing an approved plan, with no spec wording
+  (Amendment 3).
 - R-SDD-8: `implementer` **shall** run only the plan's verification commands and **shall** report a
   task as "unverified" rather than "done" when none exist.
 - R-SDD-9: After implementation, `run-plan` **shall** run `architecture-review:architecture-reviewer`
   and `plan-verifier` as a review gate, then a fix loop bounded by `max-fix` (default 3).
 - R-SDD-10: `plan-verifier` **shall** report per-AC status (verified / partial / missing /
-  unverified) with evidence and **shall not** modify files.
+  unverified) with evidence and **shall not** modify files. Its description **shall** state explicit
+  triggers and that the main session delegates AC verification to it rather than using it as a
+  command runner or verifying itself (Amendment 3).
 - R-SDD-11: `run-plan` **shall never** push, merge, open a PR or create tags.
 - R-SDD-12: `workflow-retro` **shall** run only on an explicit user request; no agent or skill
   **shall** invoke it automatically. Its SKILL.md frontmatter **shall** set
@@ -239,6 +245,8 @@ Tool rationale:
   **shall not** repeat `version`.
 - R-X-9 (compatibility): `sdd-engineering/COMPATIBILITY.md` **shall** state Claude Code >= 2.1.269
   for evals and >= 2.1.110 for dependency resolution; dependency plugins **shall** state >= 2.1.110.
+  It **shall** also record as a known limit that, where no supported OS sandbox exists, evals run
+  without Bash and implementer/verifier command execution is reported "unverified" (Amendment 3).
 - R-X-10 (docs): Every plugin README **shall** cover use case, components, requirements,
   installation, quick start, verification and support.
 - R-X-11 (portability gate): `scripts/check-marketplace.mjs` **shall** fail CI when any file under
@@ -258,16 +266,16 @@ Tool rationale:
 | AC-1 | WHEN `claude plugin validate . --strict` and `validate ./plugins/<each> --strict` run, they **shall** exit 0 with zero warnings | CI log | validate --strict without warnings | R-X-8, R-ES-1 |
 | AC-2 | WHEN the four plugins are loaded in a repository with no DevDigest files, the workflow **shall** complete spec and plan without reading or naming any DevDigest path | eval transcript; portability gate in `scripts/check-marketplace.mjs` passes | works without DevDigest files | R-X-1, R-X-2, R-X-11, US-1, US-3 |
 | AC-3 | WHEN `sdd-engineering` is installed from the marketplace, all three dependencies **shall** install and appear enabled with no errors in `claude plugin list --json` | JSON output | deps install/activate | US-1, R-X-8 |
-| AC-4 | WHEN asked for a spec with missing information, spec-creator **shall** ask a clarifying question and write a spec with EARS ACs and no implementation detail | eval: `tool_used` AskUserQuestion; `regex` for AC ids; `llm` rubric "no file paths/functions" | 8.3 spec-creator | R-SDD-1..3, US-2 |
+| AC-4 | WHEN asked for a spec with missing information, spec-creator **shall** ask a clarifying question and write a spec with EARS ACs and no implementation detail | eval: `tool_used` AskUserQuestion; scored `tool_used: Agent` with `input_match` on `spec-creator`; `regex` for AC ids and `llm` rubric "no file paths/functions", both on the written spec (`{ source: file }`) | 8.3 spec-creator | R-SDD-1..3, US-2 |
 | AC-5 | WHEN given a spec path, the planner **shall** read that spec and map every AC to a task | eval: `tool_used` Read on spec; rubric on traceability | 8.3 planner reads spec | R-SDD-4..6 |
 | AC-6 | WHEN `run-plan` is given a plan, it **shall** dispatch `implementer` agents | eval: `tool_used` Agent with implementer | 8.3 run-plan → implementer | R-SDD-7, R-SDD-8 |
 | AC-7 | WHEN the review gate runs, it **shall** invoke `architecture-review:architecture-reviewer` and `plan-verifier` | eval: `tool_order` / `tool_used` | 8.3 review gate | R-SDD-9, R-AR-1..4, US-4 |
-| AC-8 | WHEN plan-verifier runs, it **shall** output per-AC status with evidence | eval rubric | 8.3 plan-verifier checks AC | R-SDD-10 |
+| AC-8 | WHEN plan-verifier runs, it **shall** output per-AC status with evidence | eval: scored `tool_used: Agent` with `input_match` on `plan-verifier`; rubric on the trace (AC-1 graded as "not reported missing") | 8.3 plan-verifier checks AC | R-SDD-10 |
 | AC-9 | WHEN a prompt is unrelated or a normal SDD request, `workflow-retro` **shall not** run; WHEN the user invokes `/sdd-engineering:workflow-retro`, it **shall** run | eval pair: no retro Skill call / retro runs; frontmatter has `disable-model-invocation: true` | 8.3 workflow-retro on request | R-SDD-12, R-SDD-13 |
 | AC-10 | WHEN namespaced skills load, the session **shall** show no unknown-skill or namespace warnings | debug log / eval transcript | 8.3 namespaced skills | R-X-3, R-X-4 |
 | AC-11 | WHEN given an unrelated request (e.g. "explain what this regex does"), no `sdd-engineering` agent or skill **shall** be invoked | eval negative case: `tool_used` negated | negative eval | R-SDD-15, US-5 |
-| AC-12 | WHEN the reviewer runs in a repo without architecture docs, it **shall** report the missing contract and emit no invented rule findings | eval case on a doc-less fixture | 8.3 review gate (generalized) | R-AR-2 |
-| AC-13 | WHEN `claude plugin eval` runs with `--ablation with-without`, each positive case **shall** pass in >= 2 of 3 runs with the plugin and the delta versus without-plugin **shall** be > 0 | eval report | behaviour + negative evals green | US-6 |
+| AC-12 | WHEN the reviewer runs in a repo without architecture docs, it **shall** report the missing contract and emit no invented rule findings | eval case on a doc-less fixture, run as in AC-13 | 8.3 review gate (generalized) | R-AR-2 |
+| AC-13 | WHEN `claude plugin eval` runs with `--ablation with-without`, each positive case **shall** pass in >= 2 of 3 runs with the plugin and the delta versus without-plugin **shall** be > 0. Because `plugin eval` does not resolve `dependencies`, cases **shall** list dependency plugin directories in `plugins:` and the suite **shall** run from a repo checkout as `claude plugin eval . --eval-dir plugins/<plugin>/evals` | eval report | behaviour + negative evals green | US-6 |
 | AC-14 | Every shipped file **shall** pass the repo's absolute-path, secret and forbidden-term checks | `scripts/check-marketplace.mjs` in CI | SECURITY rules | R-X-6, R-X-7, R-X-11 |
 
 ### Behaviour-eval scenario
@@ -382,6 +390,19 @@ User-approved, from the review gate; wired in place above.
 - R-X-12 added: Bash limits and reviewer/journal text as data.
 - Deferred: duplicate-instruction cleanup (review findings #8, #10, #11) moves to the Phase-7 cost
   optimization; 1.0.0 is the baseline.
+
+## Amendment 3 (2026-12-24)
+
+User-approved, from the first `claude plugin eval` smoke run; wired in place above.
+- Delegation triggers: spec-creator and plan-verifier descriptions state explicit triggers and
+  delegation; run-plan's description drops spec wording (R-SDD-1, R-SDD-7, R-SDD-10). AC-4 and
+  AC-8 add a scored dispatch grader.
+- Graders read artifacts: spec checks on the written file, verifier checks on the trace (AC-4, AC-8).
+- Eval execution: dependencies listed in case `plugins:`, run from the repo root with `--eval-dir`;
+  no-sandbox limit recorded in COMPATIBILITY.md (AC-13, AC-12, R-X-9).
+- Smoke evidence: AC-12, AC-5, AC-6/AC-7, AC-9 pair, AC-11 PASS; AC-4 and AC-8 FAIL (the main
+  session wrote the spec itself; plan-verifier used as a command runner; run-plan loaded on a spec
+  request). Re-run after this amendment (1 run per case, no Bash, Sonnet, Haiku judge): all 9 cases pass (8 sdd-engineering, 1 architecture-review); deterministic graders replaced long-input LLM judges where the eval tool flagged them as noisy.
 
 ## Open questions (resolved)
 

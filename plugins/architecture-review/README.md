@@ -38,7 +38,7 @@ Ask: "Use `architecture-review:architecture-reviewer` to review the files I chan
 claude plugin validate plugins/architecture-review --strict
 ```
 
-Eval case `evals/no-arch-docs` (doc-less fixture repo) checks the `NO CONTRACT FOUND` behaviour. It makes model calls, so run it manually: `claude plugin eval plugins/architecture-review --scaffold`.
+Eval case `evals/no-arch-docs` (doc-less fixture repo) checks the `NO CONTRACT FOUND` behaviour. It makes model calls, so run it manually: `claude plugin eval . --eval-dir plugins/architecture-review/evals --scaffold --allow-tools Write Edit` (run from a repo checkout; evals do not resolve `dependencies`, so the case lists `engineering-standards` in `plugins:`).
 
 ## Support
 

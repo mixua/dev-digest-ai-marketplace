@@ -1,6 +1,6 @@
 ---
 name: plan-verifier
-description: Read-only requirements-completion checker. Use after a feature is claimed done to verify every acceptance criterion in a spec or plan is actually implemented. Focuses on completeness and traceability, not code quality.
+description: Read-only requirements-completion checker. Use when asked to verify, check or audit whether a plan's or spec's acceptance criteria are implemented, or after a feature is claimed done: delegate to this agent rather than verifying in the main session. Reports a per-AC status (verified, partial, missing, unverified) with file:line evidence; focuses on completeness and traceability, not code quality.
 model: opus
 tools: Read, Glob, Grep, Bash, Skill
 ---

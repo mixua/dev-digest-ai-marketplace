@@ -4,11 +4,9 @@ description: >
   Runs an already-approved Implementation Plan end-to-end: dispatches implementer agents per the
   plan's DAG (multi-agent by non-overlapping owned paths, or single-agent), then gates with
   architecture-review:architecture-reviewer and plan-verifier in parallel, then resolves their
-  comments in a bounded fix loop. Starts FROM a plan; spec authoring (spec-creator) and planning
-  (implementation-planner) are run separately beforehand. Never pushes, merges, opens a PR or tags.
+  comments in a bounded fix loop. Never pushes, merges, opens a PR or tags.
   TRIGGER when: "run the plan", "/sdd-engineering:run-plan", "execute the plan", "implement this plan",
   "run-plan plan:<path>".
-  Does NOT cover: writing specs, writing the plan, authoring tests, pushing/merging.
 ---
 
 # Run Plan: Implementation Plan executor

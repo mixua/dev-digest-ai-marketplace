@@ -61,6 +61,7 @@ if (base) {
     try { old = JSON.parse(git('show', `${mb}:${rel}/.claude-plugin/plugin.json`)); } catch { continue; } // new plugin
     const cur = existsSync(join(root, rel, '.claude-plugin/plugin.json')) ? readJson(`${rel}/.claude-plugin/plugin.json`) : null;
     if (!cur) continue;
+    if (!git('tag', '-l', `${d}--v${old.version}`)) continue; // unreleased version may still change
     if (cur.version === old.version) fail(`${rel}: changed since ${base} but version is still ${cur.version}`);
     const cl = join(root, rel, 'CHANGELOG.md');
     if (!existsSync(cl) || !readFileSync(cl, 'utf8').includes(cur.version)) fail(`${rel}: CHANGELOG.md does not mention ${cur.version}`);

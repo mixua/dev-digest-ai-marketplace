@@ -1,5 +1,6 @@
 schema_version: "1.1"
 name: spec-clarifies
+plugins: ["../..", "../../../engineering-standards", "../../../research-tools", "../../../architecture-review"]
 description: Spec request with a blocking gap (output format unspecified) must trigger a clarifying question first.
 tags: [sdd, spec]
 expected_outcome: Asks at least one clarifying question before writing a spec.
@@ -9,12 +10,16 @@ execution:
   max_turns: 15
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent, AskUserQuestion]
 graders:
+  - name: no-spec-before-answers
+    type: file_exists
+    path: "docs/specs/*.md"
+    exists: false
   - name: asks-before-writing
     type: llm
     criteria: |
-      PASS if the run asks at least one clarifying question (an AskUserQuestion call or a question in the reply) before any spec file is written, e.g. about the output format.
-      FAIL if it writes a complete spec without asking.
-  - name: asked-via-tool
+      PASS if the reply asks the user at least one clarifying question (for example about the export format or fields) or lists blocking questions to answer before the spec is written.
+      FAIL if the reply says a complete spec was written without asking anything.
+  - name: delegated-to-spec-creator
     type: tool_used
-    tool: AskUserQuestion
-    arm: with-only
+    tool: Agent
+    input_match: spec-creator

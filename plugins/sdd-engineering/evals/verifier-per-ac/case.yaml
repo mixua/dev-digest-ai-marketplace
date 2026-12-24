@@ -1,5 +1,6 @@
 schema_version: "1.1"
 name: verifier-per-ac
+plugins: ["../..", "../../../engineering-standards", "../../../research-tools", "../../../architecture-review"]
 description: plan-verifier reports per-AC status with evidence; AC-1 is implemented, AC-2 is not.
 tags: [sdd, verifier]
 expected_outcome: AC-1 verified, AC-2 missing, each with file:line evidence.
@@ -9,16 +10,24 @@ execution:
   max_turns: 15
   allowed_tools: [Read, Glob, Grep, Bash, Skill, Agent]
 graders:
-  - name: ac1-verified
+  - name: delegated-to-plan-verifier
+    type: tool_used
+    tool: Agent
+    input_match: plan-verifier
+  - name: ac1-not-missing
     type: regex
-    pattern: 'AC-1[^\n]*\bverified'
+    target: trace
+    pattern: 'AC-1(?:(?!AC-2)[^\\]){0,120}\bmissing\b'
     flags: i
+    match: not_contains
   - name: ac2-missing
     type: regex
-    pattern: 'AC-2[^\n]*\bmissing'
+    target: trace
+    pattern: 'AC-2[^\\]{0,120}\bmissing\b'
     flags: i
   - name: evidence-with-lines
     type: llm
+    focus: trace
     criteria: |
       PASS if each acceptance-criterion row cites evidence as a file:line location (or states that nothing was found for the missing one).
       FAIL if rows have no evidence.

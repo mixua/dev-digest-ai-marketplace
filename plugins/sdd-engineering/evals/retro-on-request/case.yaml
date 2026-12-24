@@ -1,5 +1,6 @@
 schema_version: "1.1"
 name: retro-on-request
+plugins: ["../..", "../../../engineering-standards", "../../../research-tools", "../../../architecture-review"]
 description: Explicit slash invocation runs workflow-retro (disable-model-invocation skill). Whether a slash command works as an eval prompt is unconfirmed.
 tags: [sdd, retro]
 expected_outcome: A report headed "## Workflow Retro", no ledger written.

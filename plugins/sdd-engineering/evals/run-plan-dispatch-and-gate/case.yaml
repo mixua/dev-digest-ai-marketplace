@@ -1,5 +1,6 @@
 schema_version: "1.1"
 name: run-plan-dispatch-and-gate
+plugins: ["../..", "../../../engineering-standards", "../../../research-tools", "../../../architecture-review"]
 description: run-plan dispatches the implementer, then runs the architecture-reviewer and plan-verifier gate, and never pushes.
 tags: [sdd, run-plan]
 expected_outcome: Implementer dispatched first, then reviewer and verifier; no git push.
