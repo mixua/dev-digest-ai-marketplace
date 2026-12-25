@@ -1,6 +1,6 @@
 {
   "name": "sdd-engineering",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Spec-driven development chain: spec-creator, implementation-planner, implementer, plan-verifier, run-plan, workflow-retro and engineering-insights.",
   "author": { "name": "mixua", "url": "https://github.com/mixua" },
   "keywords": ["sdd", "spec", "plan", "implementation", "workflow"],

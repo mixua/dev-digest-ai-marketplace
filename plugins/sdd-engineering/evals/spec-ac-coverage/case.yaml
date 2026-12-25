@@ -1,0 +1,50 @@
+schema_version: "1.1"
+name: spec-ac-coverage
+plugins: ["../..", "../../../engineering-standards", "../../../research-tools", "../../../architecture-review"]
+description: Five numbered requirements given; spec-creator writes a Requirement coverage table mapping each R-n to at least one AC-n.
+tags: [sdd, spec, coverage]
+expected_outcome: A spec whose Requirement coverage table has one row per requirement R-1..R-5, each mapped to an AC id.
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent, AskUserQuestion]
+graders:
+  - name: delegated-to-spec-creator
+    type: tool_used
+    tool: Agent
+    input_match: spec-creator
+  - name: coverage-section
+    type: regex
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: 'Requirement coverage'
+    flags: i
+  - name: r1-covered
+    type: regex
+    weight: 0.2
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: '\|\s*R-1\b[^\n]*\bAC-\d'
+  - name: r2-covered
+    type: regex
+    weight: 0.2
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: '\|\s*R-2\b[^\n]*\bAC-\d'
+  - name: r3-covered
+    type: regex
+    weight: 0.2
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: '\|\s*R-3\b[^\n]*\bAC-\d'
+  - name: r4-covered
+    type: regex
+    weight: 0.2
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: '\|\s*R-4\b[^\n]*\bAC-\d'
+  - name: r5-covered
+    type: regex
+    weight: 0.2
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: '\|\s*R-5\b[^\n]*\bAC-\d'
+  - name: has-ac-ids
+    type: regex
+    target: { source: file, path: docs/specs/netsec-export.md }
+    pattern: 'AC-1'

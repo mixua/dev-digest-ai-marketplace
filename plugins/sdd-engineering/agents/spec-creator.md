@@ -216,9 +216,20 @@ Supersedes: <link to the spec this replaces, or "none">
 ## User stories
 - As a <role>, I want <capability>, so that <outcome>.
 
+## Requirements
+- R-1: <mandatory requirement, numbered R-1..R-n>
+
 ## Acceptance criteria (EARS)
 - AC-1: <one EARS statement>   _(observable: <how this is verified: a behaviour, a test, a result>)_
 - AC-2: <one EARS statement>   _(observable: ...)_
+
+## Requirement coverage
+| Requirement | Acceptance criteria |
+|---|---|
+| R-1 | AC-1, AC-2 |
+<one row per mandatory requirement, each mapped to at least one `AC-N`. A requirement with no AC means
+ the spec is not finished: add a testable AC derived from the given decisions, or return a blocking
+ question (no file written). Never invent thresholds or numbers the request does not give.>
 
 ## Edge cases
 - <input/state/failure that must be handled, and the expected behaviour> -> <AC-N, or "accepted: no handling">
@@ -249,6 +260,7 @@ Do not finish until every box holds. If one fails, fix the spec or convert the g
 question.
 
 - [ ] Every user story maps to at least one `AC-N`.
+- [ ] Every mandatory requirement has at least one `AC-N` in the coverage table; otherwise do not finish.
 - [ ] Every `AC-N` is a single EARS statement with an `observable:` verification hint.
 - [ ] Every edge case is covered by an `AC-N` or explicitly marked "accepted".
 - [ ] Goals / Non-goals state the scope boundary explicitly.
