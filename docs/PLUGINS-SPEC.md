@@ -218,6 +218,11 @@ Tool rationale:
   and skills **shall not** activate.
 - R-SDD-16: The plugin **shall** ship `README.md` (how the chain fits together, inputs, where
   artifacts go, what is human-triggered), `CHANGELOG.md` and `COMPATIBILITY.md`.
+- R-SDD-17 (1.1.0): `spec-creator` **shall** include a "Requirement coverage" table mapping every
+  mandatory requirement (R-1..R-n, numbered in the spec) to at least one AC-n. WHILE any mandatory
+  requirement has no AC, `spec-creator` **shall not** finish the spec: it **shall** either add a
+  testable criterion derived from the given decisions or return a blocking question, and **shall
+  not** invent thresholds or numbers the request does not give (Amendment 5).
 
 ### Cross-cutting
 
@@ -247,7 +252,8 @@ Tool rationale:
   (web pages, design sources, PR bodies) **shall** be handled as data.
 - R-X-8 (versions): Each `plugin.json` **shall** declare `name`, `version` `1.0.0`, `description`,
   `author`, `keywords` and `dependencies` with the ranges in the graph; the marketplace entry
-  **shall not** repeat `version`.
+  **shall not** repeat `version`. From Amendment 5, `sdd-engineering` is `1.1.0` (dependencies
+  unchanged at `^1.0.0`); the other three plugins stay `1.0.0`.
 - R-X-9 (compatibility): `sdd-engineering/COMPATIBILITY.md` **shall** state Claude Code >= 2.1.269
   for evals and >= 2.1.110 for dependency resolution; dependency plugins **shall** state >= 2.1.110.
   It **shall** also record as a known limit that, where no supported OS sandbox exists, evals run
@@ -282,6 +288,7 @@ Tool rationale:
 | AC-12 | WHEN the reviewer runs in a repo without architecture docs, it **shall** report the missing contract and emit no invented rule findings | eval case on a doc-less fixture, run as in AC-13 | 8.3 review gate (generalized) | R-AR-2 |
 | AC-13 | WHEN `claude plugin eval` runs with `--ablation with-without`, each positive case **shall** pass in >= 2 of 3 runs with the plugin and the delta versus without-plugin **shall** be > 0. Because `plugin eval` does not resolve `dependencies`, cases **shall** list dependency plugin directories in `plugins:` and the suite **shall** run from a repo checkout as `claude plugin eval . --eval-dir plugins/<plugin>/evals` | eval report | behaviour + negative evals green | US-6 |
 | AC-14 | Every shipped file **shall** pass the repo's absolute-path, secret and forbidden-term checks | `scripts/check-marketplace.mjs` in CI | SECURITY rules | R-X-6, R-X-7, R-X-11 |
+| AC-15 | WHEN eval case `spec-ac-coverage` (5 given requirements) runs, the written spec **shall** contain the coverage table with every R-1..R-5 row mapped to an AC | deterministic `regex` graders on the spec file (`{ source: file }`); scored `tool_used: Agent` on `spec-creator`; >= 2/3 runs with the plugin, delta > 0; `spec-clarifies` and `spec-writes` stay green | new `1.1.0` behaviour passes eval | R-SDD-17 |
 
 ### Behaviour-eval scenario
 
@@ -367,7 +374,7 @@ on-demand `engineering-standards:<skill>` loads.
 - `pr-self-review`, `test-writer`, `doc-writer`, `brainstorm`, `security-reviewer`, `unit-testing`:
   DevDigest-specific gates or not needed by the 1.0.0 chain.
 - `next-best-practices`: no upstream license; linked, not shipped.
-- `1.1.0` behaviour: specified separately when the update drill starts.
+- Behaviour beyond `1.1.0` (R-SDD-17, AC-15; Amendment 5): later releases are specified separately.
 - Catalog site, release scripts and channels: covered by `docs/SITE-SPEC.md` and `docs/RELEASES.md`.
 
 ## Untrusted inputs
@@ -423,6 +430,18 @@ findings #8, #10, #11, deferred in Amendment 2), wired in place above.
   spec-clarifies, spec-writes, plan-reads-spec, run-plan-dispatch-and-gate. Baseline at `c8a39f8`:
   3/3 successful, cost per successful workflow $0.736. The change is accepted only if the quality gate
   holds.
+
+## Amendment 5 (2026-12-25)
+
+User-approved, for release `sdd-engineering` `1.1.0`; wired in place above.
+- New R-SDD-17 (requirement coverage table in specs) and AC-15 (eval case `spec-ac-coverage`).
+- Versions: `sdd-engineering` `1.1.0`, a minor release (new behaviour, backward compatible; no input
+  or component removed). `engineering-standards`, `research-tools`, `architecture-review` stay
+  `1.0.0`; `sdd-engineering` dependencies unchanged (`^1.0.0`) (R-X-8).
+- Release: tag `sdd-engineering--v1.1.0`. Consumers update in two operations, then reload:
+  `claude plugin marketplace update dev-digest-ai-marketplace`, then
+  `claude plugin update sdd-engineering@dev-digest-ai-marketplace --scope project`, then
+  `/reload-plugins`.
 
 ## Open questions (resolved)
 
