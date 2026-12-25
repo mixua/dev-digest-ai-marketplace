@@ -35,7 +35,7 @@ cd site && npm ci && npm run dev   # http://localhost:5173/dev-digest-ai-marketp
 ```
 .claude-plugin/marketplace.json   catalog
 plugins/<name>/                   one directory per plugin
-scripts/                          checker, index builder, tests, release script
+scripts/                          checker, index builder, tests, release and rollback scripts
 site/                             catalog web app (Vite + React)
 docs/                             guidelines, security, releases
 ```
