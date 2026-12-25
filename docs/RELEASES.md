@@ -75,7 +75,7 @@ claude plugin install sdd-engineering@dev-digest-ai-marketplace-stable --scope p
 claude plugin list --json   # enabled at the scope, no errors
 ```
 
-Then run `/reload-plugins` (or start a new session). `--smoke` additionally runs the `spec-clarifies` eval (1 run, costs tokens). Options: `--scope project|local|user`, `--plugin <name>`.
+Then run `/reload-plugins` (or start a new session). `--smoke` additionally runs one short session in the project (costs tokens) and passes only if the session trace shows the channel's plugin and version loaded and a `spec-creator` dispatch. (`claude plugin eval` is not used here: the eval cases load their dependency plugins by repository path, which an installed copy does not have.) Options: `--scope project|local|user`, `--plugin <name>`.
 
 ### Return to latest
 
@@ -94,3 +94,14 @@ claude plugin marketplace remove dev-digest-ai-marketplace-stable   # optional
 - `claude plugin prune --scope <s> --dry-run` lists auto-installed dependencies that are now orphaned.
 - Our plugins keep no data in `${CLAUDE_PLUGIN_DATA}` and change no external state, so switching channels loses nothing.
 - A project that commits `.claude/settings.json` should commit the channel switch too (`extraKnownMarketplaces` and `enabledPlugins` change).
+
+### Rehearsal (2026-12-25)
+
+Run in a consumer project (`mixua/netmon`, project scope) after `sdd-engineering` 1.1.0 was installed from latest:
+
+| Step | Result |
+|---|---|
+| `scripts/rollback.sh --apply --smoke` | stable channel added (`#stable`), `sdd-engineering@dev-digest-ai-marketplace-stable` 1.0.0 installed with its three dependencies at 1.0.0; `claude plugin list --json`: all enabled, no errors; smoke OK (1.0.0 loaded, `spec-creator` dispatched) |
+| `claude plugin prune --scope project --dry-run` | nothing to prune |
+| `scripts/rollback.sh --back --apply` | back on latest: `sdd-engineering` 1.1.0, dependencies 1.0.0, no errors |
+| `claude plugin marketplace remove dev-digest-ai-marketplace-stable` | stable channel removed; the project's committed `.claude/settings.json` unchanged |

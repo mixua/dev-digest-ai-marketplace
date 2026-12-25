@@ -63,8 +63,23 @@ if ((back)); then
 fi
 
 if ((smoke)); then
-  echo "# WARNING: smoke eval makes model calls and costs tokens" >&2
-  run claude plugin eval "$plugin@$to" --case spec-clarifies --scaffold --runs 1 --ablation none --trust-plugin --allow-tools Write Edit --no-publish
+  # smoke: one short session in this project; the trace must show the channel's plugin and a spec-creator dispatch
+  echo "# WARNING: smoke run makes model calls and costs tokens" >&2
+  prompt="Use the spec-creator agent to list, without writing any file, the blocking questions it would ask before specifying a 'netsec export' command. Reply with the questions only."
+  if ((apply)); then
+    claude -p "$prompt" --setting-sources project,local --no-session-persistence --model sonnet \
+      --allowedTools 'Read,Glob,Grep,Skill,Agent' --disallowedTools 'Bash,Write,Edit' \
+      --output-format stream-json --verbose | node -e '
+      const [name, mkt] = process.argv.slice(1);
+      const ev = require("fs").readFileSync(0, "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l));
+      const p = (ev.find(e => e.subtype === "init")?.plugins ?? []).find(x => x.source === name + "@" + mkt);
+      const used = ev.some(e => (e.message?.content ?? []).some(c => c.type === "tool_use" && c.name === "Agent" && String(c.input?.subagent_type).endsWith(":spec-creator")));
+      if (!p || !used) { console.error("SMOKE FAIL: plugin " + (p ? p.version : "not loaded") + ", spec-creator dispatched: " + used); process.exit(1); }
+      console.log("SMOKE OK: " + p.source + " " + p.version + " loaded, spec-creator dispatched");
+    ' "$plugin" "$to"
+  else
+    echo "+ claude -p \"$prompt\" ... --output-format stream-json   # then check: $plugin@$to loaded and spec-creator dispatched"
+  fi
 fi
 
 echo "Now run /reload-plugins (or start a new session)."
