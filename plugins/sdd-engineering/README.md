@@ -68,7 +68,7 @@ sequenceDiagram
 
 ## Verification
 
-Behaviour evals live in `evals/` (8 cases; each builds its repo with its own `fixture.sh`, which requires `--scaffold`). They make real model calls, so they are
+Behaviour evals live in `evals/` (9 cases; each builds its repo with its own `fixture.sh`, which requires `--scaffold`). They make real model calls, so they are
 manual only and not run in CI. Costs tokens:
 
 ```bash
