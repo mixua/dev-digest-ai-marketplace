@@ -1,12 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "dev-digest-ai-marketplace",
+  "name": "dev-digest-ai-marketplace-stable",
   "owner": {
     "name": "mixua",
     "url": "https://github.com/mixua"
   },
   "metadata": {
-    "description": "Claude Code plugins for spec-driven development and architecture review, extracted from DevDigest."
+    "description": "Stable channel of dev-digest-ai-marketplace: pinned to the last verified release."
   },
   "plugins": [
     {
