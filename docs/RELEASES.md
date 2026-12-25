@@ -45,6 +45,52 @@ Then run `/reload-plugins` in the session.
 
 ## Channels and rollback
 
-- There is no `claude plugin rollback`.
-- Official pattern: two marketplaces with different names pointing at different refs. `latest` = `main`; `stable` = pinned to a verified release.
-- Planned: exact stable-channel setup and `scripts/rollback.sh` arrive with the first rollback rehearsal.
+There is no `claude plugin rollback`. Channels are two marketplaces with different `name` values pointing at different refs of this repo:
+
+| Channel | Marketplace name | Ref |
+|---|---|---|
+| latest | `dev-digest-ai-marketplace` | `main` |
+| stable | `dev-digest-ai-marketplace-stable` | branch `stable` |
+
+`stable` is the commit of the verified release tags plus one commit that renames the catalog. Only the catalog `name` in `.claude-plugin/marketplace.json` differs from the release.
+
+### Move `stable` to a new verified release (maintainer)
+
+```bash
+git switch -C stable <plugin>--v<version>
+# edit .claude-plugin/marketplace.json: name -> dev-digest-ai-marketplace-stable
+git commit -am "chore(stable): stable channel at <plugin> v<version>"
+git push --force-with-lease origin stable
+```
+
+### Roll back a consumer to stable
+
+Run from the consumer project root. `scripts/rollback.sh` prints these commands (dry run) and runs them with `--apply`:
+
+```bash
+claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace --scope project
+claude plugin prune --scope project -y
+claude plugin marketplace add mixua/dev-digest-ai-marketplace#stable --scope project
+claude plugin install sdd-engineering@dev-digest-ai-marketplace-stable --scope project
+claude plugin list --json   # enabled at the scope, no errors
+```
+
+Then run `/reload-plugins` (or start a new session). `--smoke` additionally runs the `spec-clarifies` eval (1 run, costs tokens). Options: `--scope project|local|user`, `--plugin <name>`.
+
+### Return to latest
+
+`scripts/rollback.sh --back [--apply]`, or manually:
+
+```bash
+claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace-stable --scope project
+claude plugin prune --scope project -y
+claude plugin marketplace update dev-digest-ai-marketplace
+claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project
+claude plugin marketplace remove dev-digest-ai-marketplace-stable   # optional
+```
+
+### Notes
+
+- `claude plugin prune --scope <s> --dry-run` lists auto-installed dependencies that are now orphaned.
+- Our plugins keep no data in `${CLAUDE_PLUGIN_DATA}` and change no external state, so switching channels loses nothing.
+- A project that commits `.claude/settings.json` should commit the channel switch too (`extraKnownMarketplaces` and `enabledPlugins` change).

@@ -4,7 +4,7 @@
 
 - `.claude-plugin/marketplace.json`: the catalog
 - `plugins/<name>/`: one directory per plugin
-- `scripts/`: checker (`check-marketplace.mjs`), its tests, `release.sh`
+- `scripts/`: checker (`check-marketplace.mjs`), its tests, `release.sh`, `rollback.sh` (consumer-side channel rollback)
 - `site/`: catalog web app (Vite + React), deployed to GitHub Pages
 - `docs/`: guidelines, security, releases
 - `.github/`: CI and PR template
